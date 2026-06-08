@@ -1,0 +1,1119 @@
+/* ============================================
+   NEW BIRTHDAY PAGES — STYLES
+   Added on top of existing site. Does NOT
+   modify any existing styles.
+   ============================================ */
+
+/* ---------- Shared Layer ---------- */
+.new-page {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+  overflow: hidden;
+}
+
+.new-page.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.new-page.exit {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ============================================
+   PAGE 1 — WELCOME BIRTHDAY
+   ============================================ */
+#np-welcome {
+  background: #0a0a0f;
+  flex-direction: column;
+  text-align: center;
+  z-index: 20005;
+}
+
+.np-welcome-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.55) 100%);
+  z-index: 1;
+}
+
+/* Animated bokeh lights */
+.np-bokeh-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.np-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1px);
+  opacity: 0;
+  animation: npBokehFloat 6s ease-in-out infinite;
+}
+
+@keyframes npBokehFloat {
+  0% { opacity: 0; transform: translateY(20px) scale(0.8); }
+  20% { opacity: 0.7; }
+  80% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+}
+
+.np-welcome-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.np-welcome-date {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 8px;
+  color: rgba(255, 220, 180, 0.7);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.np-welcome-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 9vw, 6rem);
+  color: #ffe8c8;
+  text-shadow: 0 0 40px rgba(255, 200, 120, 0.3), 0 4px 20px rgba(0,0,0,0.5);
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+
+.np-welcome-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  color: rgba(255, 220, 180, 0.65);
+  max-width: 480px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.np-welcome-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 40px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ffe8c8;
+  background: transparent;
+  border: 1.5px solid rgba(255, 220, 180, 0.4);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(5px);
+}
+
+.np-welcome-btn:hover {
+  background: rgba(255, 220, 180, 0.1);
+  border-color: rgba(255, 220, 180, 0.7);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 200, 120, 0.15);
+}
+
+/* Warm lantern particles */
+.np-lantern {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #ffcc70 0%, transparent 70%);
+  border-radius: 50%;
+  animation: npLanternDrift 8s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes npLanternDrift {
+  0% { opacity: 0; transform: translateY(100vh) scale(0.5); }
+  20% { opacity: 0.9; }
+  80% { opacity: 0.6; }
+  100% { opacity: 0; transform: translateY(-20vh) scale(1.5); }
+}
+
+
+/* ============================================
+   PAGE 2 — ENVELOPE / LETTER
+   ============================================ */
+#np-envelope {
+  background: #b83232;
+  background: linear-gradient(145deg, #c0392b 0%, #a93226 40%, #922b21 100%);
+  flex-direction: column;
+  z-index: 20004;
+}
+
+/* Subtle pattern overlay */
+#np-envelope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.04) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(0,0,0,0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.np-envelope-card {
+  background: #faf5ef;
+  border-radius: 12px;
+  width: 380px;
+  max-width: 90vw;
+  padding: 45px 35px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.05);
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.np-envelope-heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  color: #c0392b;
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+
+.np-envelope-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: #c0392b;
+  margin-bottom: 30px;
+}
+
+/* Envelope wrapper */
+.np-envelope-wrapper {
+  width: 220px;
+  height: 150px;
+  position: relative;
+  cursor: pointer;
+  margin-bottom: 20px;
+  perspective: 800px;
+}
+
+.np-envelope-body {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, #c0392b 0%, #a93226 100%);
+  border-radius: 6px;
+  position: relative;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+/* Envelope flap (triangle top) */
+.np-envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 75px;
+  background: #d44637;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.6s ease;
+  z-index: 3;
+}
+
+.np-envelope-wrapper.opened .np-envelope-flap {
+  transform: rotateX(180deg);
+}
+
+/* Envelope inner V-lines */
+.np-envelope-body::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(to bottom right, transparent 49.5%, rgba(255,255,255,0.08) 50%) left,
+              linear-gradient(to bottom left, transparent 49.5%, rgba(255,255,255,0.08) 50%) right;
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+/* Gold seal */
+.np-envelope-seal {
+  position: absolute;
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, #f5c842 30%, #d4a429 70%, #b8860b 100%);
+  border-radius: 50%;
+  z-index: 4;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3), inset 0 1px 3px rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, opacity 0.4s ease;
+}
+
+.np-envelope-seal::after {
+  content: '💌';
+  font-size: 16px;
+}
+
+.np-envelope-wrapper.opened .np-envelope-seal {
+  transform: translateX(-50%) scale(0);
+  opacity: 0;
+}
+
+/* Letter sliding out */
+.np-envelope-letter {
+  position: absolute;
+  top: 10px;
+  left: 10%;
+  right: 10%;
+  height: 80%;
+  background: #faf5ef;
+  border-radius: 4px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 0.9rem;
+  color: #c0392b;
+  padding: 10px;
+  text-align: center;
+  transition: transform 0.6s ease 0.3s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.np-envelope-wrapper.opened .np-envelope-letter {
+  transform: translateY(-70px);
+}
+
+.np-envelope-hint {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: rgba(150, 80, 80, 0.5);
+  margin-bottom: 25px;
+}
+
+.np-envelope-open-btn {
+  padding: 14px 38px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: #c0392b;
+  color: #faf5ef;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(192, 57, 43, 0.4);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.np-envelope-open-btn.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.np-envelope-open-btn:hover {
+  background: #e74c3c;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(192, 57, 43, 0.5);
+}
+
+
+/* ============================================
+   PAGE 3 — PASSCODE
+   ============================================ */
+#np-passcode {
+  background: linear-gradient(145deg, #c0392b 0%, #a93226 50%, #8b2020 100%);
+  z-index: 20003;
+}
+
+.np-passcode-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  max-width: 900px;
+  width: 100%;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Left: Polaroid photo */
+.np-passcode-photo {
+  flex-shrink: 0;
+  width: 280px;
+  background: #faf5ef;
+  padding: 16px 16px 50px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  transform: rotate(-4deg);
+  position: relative;
+}
+
+.np-passcode-photo-inner {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: linear-gradient(135deg, rgba(192,57,43,0.2), rgba(245,200,66,0.1));
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.np-passcode-photo-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.np-passcode-photo-placeholder {
+  font-size: 4rem;
+  opacity: 0.25;
+  position: absolute;
+}
+
+.np-passcode-photo-caption {
+  text-align: center;
+  margin-top: 12px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.3rem;
+  color: #555;
+}
+
+/* Ribbon decoration */
+.np-ribbon {
+  position: absolute;
+  top: -15px;
+  right: -10px;
+  font-size: 2.5rem;
+  transform: rotate(15deg);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.np-ribbon-left {
+  position: absolute;
+  top: -10px;
+  left: -8px;
+  font-size: 2rem;
+  transform: rotate(-20deg) scaleX(-1);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+/* Right: Keypad */
+.np-passcode-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.np-passcode-lock {
+  font-size: 2rem;
+  opacity: 0.8;
+  color: #faf5ef;
+}
+
+.np-passcode-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(250, 245, 239, 0.8);
+}
+
+.np-passcode-dots {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.np-passcode-dot {
+  width: 38px;
+  height: 38px;
+  border: 2px solid rgba(250, 245, 239, 0.3);
+  border-radius: 8px;
+  background: rgba(250, 245, 239, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  color: #faf5ef;
+  transition: all 0.2s ease;
+}
+
+.np-passcode-dot.filled {
+  border-color: rgba(250, 245, 239, 0.7);
+  background: rgba(250, 245, 239, 0.15);
+}
+
+.np-passcode-dot.error {
+  border-color: #ff6b6b;
+  animation: npShake 0.4s ease;
+}
+
+@keyframes npShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.np-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.np-key {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(250, 245, 239, 0.15);
+  color: #faf5ef;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+}
+
+.np-key:hover {
+  background: rgba(250, 245, 239, 0.25);
+  transform: scale(1.08);
+}
+
+.np-key:active {
+  transform: scale(0.95);
+  background: rgba(250, 245, 239, 0.3);
+}
+
+.np-key.special {
+  font-size: 1rem;
+  background: rgba(250, 245, 239, 0.08);
+}
+
+.np-passcode-error-msg {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: #ffb3b3;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  min-height: 1.2em;
+}
+
+.np-passcode-error-msg.show {
+  opacity: 1;
+}
+
+
+/* ============================================
+   PAGE 4 — MEMORY GALLERY / SCRAPBOOK
+   ============================================ */
+#np-gallery {
+  background: linear-gradient(145deg, #c0392b 0%, #b33527 50%, #a02d22 100%);
+  z-index: 20002;
+  overflow-y: auto;
+  align-items: flex-start;
+}
+
+/* Zigzag top border */
+#np-gallery::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background:
+    linear-gradient(135deg, #c0392b 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, #c0392b 33.33%, transparent 33.33%) 0 0;
+  background-size: 20px 20px;
+  background-color: #d4a070;
+  z-index: 1;
+}
+
+.np-gallery-layout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1050px;
+  width: 100%;
+  padding: 40px 30px;
+  position: relative;
+  z-index: 2;
+  margin: auto;
+}
+
+/* Left: Letter card */
+.np-gallery-letter {
+  flex: 1;
+  max-width: 550px;
+  background: #faf5ef;
+  border-radius: 4px;
+  padding: 40px 35px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Zigzag bottom edge */
+.np-gallery-letter::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background:
+    linear-gradient(45deg, transparent 33.33%, #faf5ef 33.33%) 0 0,
+    linear-gradient(-45deg, transparent 33.33%, #faf5ef 33.33%) 0 0;
+  background-size: 16px 20px;
+}
+
+/* Decorative heart in corner */
+.np-gallery-corner-heart {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  font-size: 1.5rem;
+  opacity: 0.2;
+  color: #c0392b;
+}
+
+.np-gallery-letter-title {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.np-gallery-letter-title span:first-child {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #333;
+  display: block;
+  font-weight: 600;
+}
+
+.np-gallery-letter-title span:last-child {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  color: #c0392b;
+  display: block;
+}
+
+.np-gallery-letter-body {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.9;
+  margin-top: 20px;
+  padding: 0 5px;
+}
+
+.np-gallery-letter-body p {
+  margin-bottom: 15px;
+}
+
+.np-kiss-marks {
+  text-align: right;
+  font-size: 1.2rem;
+  margin: 10px 0;
+  opacity: 0.5;
+}
+
+.np-gallery-letter-sign {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.np-gallery-letter-sign .sign-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.5rem;
+  color: #c0392b;
+}
+
+.np-gallery-letter-sign .sign-emoji {
+  font-size: 1.3rem;
+}
+
+.np-gallery-letter-footer {
+  text-align: center;
+  margin-top: 15px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #c0392b;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.np-gallery-letter-footer:hover {
+  color: #e74c3c;
+  transform: scale(1.05);
+}
+
+.np-gallery-surprise-btn {
+  display: block;
+  margin: 25px auto 0;
+  padding: 12px 32px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: #c0392b;
+  color: #faf5ef;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(192, 57, 43, 0.3);
+}
+
+.np-gallery-surprise-btn:hover {
+  background: #e74c3c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(192, 57, 43, 0.4);
+}
+
+/* Right: Photo stack */
+.np-gallery-photos {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex-shrink: 0;
+  width: 230px;
+}
+
+.np-gallery-photo-frame {
+  position: relative;
+  border-radius: 4px;
+  overflow: visible;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.np-gallery-photo-frame img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+}
+
+.np-gallery-photo-placeholder {
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(135deg, rgba(192,57,43,0.15), rgba(245,200,66,0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  opacity: 0.3;
+  border-radius: 4px;
+}
+
+/* Tape effect */
+.np-tape {
+  position: absolute;
+  width: 60px;
+  height: 20px;
+  background: rgba(255, 228, 181, 0.6);
+  border: 1px solid rgba(200, 180, 140, 0.3);
+  z-index: 5;
+}
+
+.np-tape-tl { top: -8px; left: 10px; transform: rotate(-5deg); }
+.np-tape-tr { top: -8px; right: 10px; transform: rotate(5deg); }
+.np-tape-center { top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg); }
+
+
+/* ============================================
+   PAGE 5 — MAKE A WISH (Dark)
+   ============================================ */
+#np-wish {
+  background: #050505;
+  flex-direction: column;
+  text-align: center;
+  z-index: 20001;
+}
+
+.np-wish-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.np-wish-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: #d4a040;
+  text-shadow: 0 0 30px rgba(212, 160, 64, 0.3);
+  margin-bottom: 40px;
+}
+
+/* CSS-only cute cake */
+.np-cake-scene {
+  position: relative;
+  width: 200px;
+  height: 220px;
+  margin-bottom: 40px;
+}
+
+/* Cake body */
+.np-cake-top {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 60px;
+  background: linear-gradient(to bottom, #f5e6d3, #edd5b8);
+  border-radius: 8px 8px 10px 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Icing drip on top layer */
+.np-cake-top::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -5px;
+  right: -5px;
+  height: 18px;
+  background: #faf0e6;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.03);
+}
+
+/* Dots decoration */
+.np-cake-top::after {
+  content: '• • • •';
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.6rem;
+  color: rgba(192, 57, 43, 0.3);
+  letter-spacing: 6px;
+}
+
+.np-cake-bottom {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 55px;
+  background: linear-gradient(to bottom, #f5e6d3, #e8cfa8);
+  border-radius: 8px 8px 12px 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.np-cake-bottom::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -5px;
+  right: -5px;
+  height: 16px;
+  background: #faf0e6;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Cute face on cake */
+.np-cake-face {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  z-index: 2;
+}
+
+.np-cake-eye {
+  width: 6px;
+  height: 6px;
+  background: #5a4a3a;
+  border-radius: 50%;
+  position: relative;
+}
+
+.np-cake-blush {
+  position: absolute;
+  bottom: 18px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  z-index: 2;
+}
+
+.np-cake-blush span {
+  width: 14px;
+  height: 8px;
+  background: rgba(255, 150, 150, 0.35);
+  border-radius: 50%;
+}
+
+/* Cake plate */
+.np-cake-plate {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 170px;
+  height: 14px;
+  background: linear-gradient(to bottom, #e8d8c8, #c8b8a8);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Candles */
+.np-candles {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+}
+
+.np-candle-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.np-candle-stick2 {
+  width: 8px;
+  height: 35px;
+  background: linear-gradient(to right, #ffeedd, #f5c842, #ffeedd);
+  border-radius: 2px;
+  position: relative;
+}
+
+.np-candle-flame2 {
+  width: 10px;
+  height: 18px;
+  background: radial-gradient(ellipse at bottom, #ffe17a 20%, #ffaa33 60%, #ff6600 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: npFlame 0.3s ease-in-out infinite alternate;
+  position: relative;
+}
+
+.np-candle-flame2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 6px;
+  background: radial-gradient(ellipse, #fffae6 40%, transparent 100%);
+  border-radius: 50%;
+}
+
+.np-candle-glow2 {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(255, 200, 50, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glowPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes npFlame {
+  0% { transform: scaleY(1) scaleX(1) rotate(-2deg); }
+  100% { transform: scaleY(1.1) scaleX(0.9) rotate(2deg); }
+}
+
+.np-candle-unit.blown .np-candle-flame2,
+.np-candle-unit.blown .np-candle-glow2 {
+  display: none;
+}
+
+.np-candle-unit.blown .np-candle-stick2::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 12px;
+  background: rgba(180, 180, 180, 0.4);
+  border-radius: 50%;
+  animation: npSmoke 1s ease-out forwards;
+}
+
+@keyframes npSmoke {
+  0% { opacity: 0.5; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-18px); }
+}
+
+.np-wish-blow-btn {
+  padding: 16px 45px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #d4a040, #b8860b);
+  color: #1a1a1a;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 25px rgba(212, 160, 64, 0.3);
+}
+
+.np-wish-blow-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 35px rgba(212, 160, 64, 0.5);
+}
+
+.np-wish-blow-btn.done {
+  background: linear-gradient(135deg, #ff6b9d, #e84393);
+  color: white;
+}
+
+/* Sparkles around the cake */
+.np-sparkle {
+  position: absolute;
+  font-size: 1rem;
+  animation: npSparkle 2s ease-in-out infinite;
+  color: #d4a040;
+  opacity: 0.4;
+}
+
+@keyframes npSparkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+
+/* ============================================
+   RESPONSIVE — NEW PAGES
+   ============================================ */
+@media (max-width: 768px) {
+  .np-passcode-layout {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .np-passcode-photo {
+    width: 200px;
+    transform: rotate(-2deg);
+  }
+
+  .np-gallery-layout {
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px 40px;
+  }
+
+  .np-gallery-photos {
+    flex-direction: row;
+    width: 100%;
+    overflow-x: auto;
+    gap: 12px;
+    padding-bottom: 10px;
+  }
+
+  .np-gallery-photo-frame {
+    min-width: 160px;
+  }
+
+  .np-gallery-photo-frame img,
+  .np-gallery-photo-placeholder {
+    height: 120px;
+  }
+
+  .np-gallery-letter {
+    padding: 25px 20px;
+  }
+
+  .np-key {
+    width: 52px;
+    height: 52px;
+    font-size: 1rem;
+  }
+
+  .np-passcode-dot {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .np-passcode-photo {
+    width: 160px;
+    padding: 10px 10px 35px;
+  }
+
+  .np-envelope-card {
+    padding: 30px 22px 30px;
+  }
+
+  .np-envelope-wrapper {
+    width: 180px;
+    height: 120px;
+  }
+
+  .np-key {
+    width: 46px;
+    height: 46px;
+  }
+
+  .np-gallery-letter-body {
+    font-size: 0.95rem;
+  }
+}

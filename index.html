@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A special birthday surprise made with love" />
+  <title>Happy Birthday, My Love ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="new-pages.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>" />
+</head>
+<body>
+
+  <!-- ========== PARTICLE BACKGROUND ========== -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="loading-screen">
+    <div class="loading-heart"></div>
+    <p class="loading-text">Preparing something special for you<span class="loading-dots"></span></p>
+  </div>
+
+  <!-- ========== UNLOCK SCREEN ========== -->
+  <div id="unlock-screen" class="hidden">
+    <div class="unlock-icon">🔐</div>
+    <h1 class="unlock-title">A Surprise Awaits</h1>
+    <p class="unlock-subtitle">Enter the special date to open your surprise</p>
+    <div class="unlock-input-group">
+      <input
+        type="text"
+        id="unlock-input"
+        class="unlock-input"
+        placeholder="DD-MM-YYYY"
+        maxlength="10"
+        autocomplete="off"
+      />
+    </div>
+    <button id="unlock-btn" class="unlock-btn">
+      ✨ Unlock My Surprise
+    </button>
+    <p id="unlock-error" class="unlock-error">That's not the magic date... Try again 💫</p>
+    <p class="unlock-hint">Hint: It's a date we both know by heart 💕</p>
+  </div>
+
+  <!-- ========== MUSIC TOGGLE ========== -->
+  <button id="music-toggle" title="Toggle Music">
+    <div class="bars">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </button>
+
+  <!-- ========== CONFETTI CANVAS ========== -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ========== FLOATING HEARTS OVERLAY ========== -->
+  <div class="floating-hearts-overlay" id="floating-hearts"></div>
+
+  <!-- ================================================================ -->
+  <!-- ========== NEW INTERACTIVE PAGES (added without changing existing) -->
+  <!-- ================================================================ -->
+
+  <!-- ===== NEW PAGE 1: WELCOME BIRTHDAY ===== -->
+  <div id="np-welcome" class="new-page">
+    <div class="np-bokeh-container"></div>
+    <div class="np-welcome-bg"></div>
+    <div class="np-welcome-content">
+      <p class="np-welcome-date">08 · 06 · 2026</p>
+      <h1 class="np-welcome-title">Happy Birthday Baby!</h1>
+      <p class="np-welcome-sub">
+        I hope this little gift will make you happy ✨<br>
+        This gift is like our love — thoughtful, unique, and meant just for you.
+      </p>
+      <button id="np-welcome-btn" class="np-welcome-btn">📖 READ YOUR LETTER</button>
+    </div>
+  </div>
+
+  <!-- ===== NEW PAGE 2: ENVELOPE / LETTER ===== -->
+  <div id="np-envelope" class="new-page">
+    <div class="np-envelope-card">
+      <h2 class="np-envelope-heading">Happy Birthday!</h2>
+      <p class="np-envelope-name">Bubu</p>
+      <div class="np-envelope-wrapper">
+        <div class="np-envelope-flap"></div>
+        <div class="np-envelope-body"></div>
+        <div class="np-envelope-seal"></div>
+        <div class="np-envelope-letter">With Love 💕</div>
+      </div>
+      <p class="np-envelope-hint">Tap the envelope to open your surprise</p>
+      <button id="np-envelope-open-btn" class="np-envelope-open-btn">✨ Open Surprise</button>
+    </div>
+  </div>
+
+  <!-- ===== NEW PAGE 3: PASSCODE ===== -->
+  <div id="np-passcode" class="new-page">
+    <div class="np-passcode-layout">
+      <!-- Left: Polaroid Photo -->
+      <div class="np-passcode-photo">
+        <span class="np-ribbon">🎀</span>
+        <span class="np-ribbon-left">🎀</span>
+        <div class="np-passcode-photo-inner">
+          <!--
+            ╔═══════════════════════════════════════╗
+            ║ ADD YOUR PHOTO HERE:                  ║
+            ║ <img src="photos/passcode.jpg" alt=""> ║
+            ╚═══════════════════════════════════════╝
+          -->
+          <span class="np-passcode-photo-placeholder">📷</span>
+        </div>
+        <p class="np-passcode-photo-caption">Happy Birthday!<br>Bubu</p>
+      </div>
+      <!-- Right: Keypad -->
+      <div class="np-passcode-right">
+        <div class="np-passcode-lock">🔒</div>
+        <p class="np-passcode-title">ENTER A PASSCODE</p>
+        <div class="np-passcode-dots">
+          <div class="np-passcode-dot"></div>
+          <div class="np-passcode-dot"></div>
+          <div class="np-passcode-dot"></div>
+          <div class="np-passcode-dot"></div>
+          <div class="np-passcode-dot"></div>
+          <div class="np-passcode-dot"></div>
+        </div>
+        <div class="np-keypad">
+          <button class="np-key" data-value="1">1</button>
+          <button class="np-key" data-value="2">2</button>
+          <button class="np-key" data-value="3">3</button>
+          <button class="np-key" data-value="4">4</button>
+          <button class="np-key" data-value="5">5</button>
+          <button class="np-key" data-value="6">6</button>
+          <button class="np-key" data-value="7">7</button>
+          <button class="np-key" data-value="8">8</button>
+          <button class="np-key" data-value="9">9</button>
+          <button class="np-key special" data-value="star">✦</button>
+          <button class="np-key" data-value="0">0</button>
+          <button class="np-key special" data-value="back">⌫</button>
+        </div>
+        <p id="np-passcode-error" class="np-passcode-error-msg">Wrong passcode, try again 💫</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NEW PAGE 4: MEMORY GALLERY / SCRAPBOOK ===== -->
+  <div id="np-gallery" class="new-page">
+    <div class="np-gallery-layout">
+      <!-- Left: Letter -->
+      <div class="np-gallery-letter">
+        <span class="np-gallery-corner-heart">🤍</span>
+        <div class="np-gallery-letter-title">
+          <span>HAPPY</span>
+          <span>Birthday</span>
+        </div>
+        <div class="np-gallery-letter-body">
+          <!--
+            ╔═══════════════════════════════════════════╗
+            ║ EDIT YOUR LETTER in new-pages.js          ║
+            ║ Change NP_CONFIG.letterText                ║
+            ╚═══════════════════════════════════════════╝
+          -->
+          <p>My Love, you are the love of my life. The one I have been waiting for. I love you
+          beyond measure. You are the reason I smile. I am really glad to have you in my
+          life. You are the purest soul I know.</p>
+          <p>Happiest Birthday, My Love. I wish you the best!</p>
+          <p>No matter how much time passes, my care and appreciation for you will never
+          fade. I promise to always stand beside you, support you, and celebrate every little
+          and big achievement of your life. Thank you for being my happiness, my safe
+          place, and one of the best things that has ever happened to me. I hope your
+          birthday is filled with love, laughter, surprises, and moments that make you feel
+          as special as you truly are.</p>
+          <p>Once again, Happy Birthday, my love! 🎂 ❤️</p>
+          <p>May your day be as wonderful, beautiful, and unforgettable as you are to me. :)</p>
+        </div>
+        <div class="np-kiss-marks">💋 💋</div>
+        <div class="np-gallery-letter-sign">
+          <span class="sign-text">iloveyou</span> <span class="sign-emoji">💋</span>
+        </div>
+        <p class="np-gallery-letter-footer">— tap here for a surprise —</p>
+        <button id="np-gallery-btn" class="np-gallery-surprise-btn">💝 Tap Here for a Surprise</button>
+      </div>
+      <!-- Right: Photo Gallery -->
+      <div class="np-gallery-photos">
+        <!--
+          ╔═══════════════════════════════════════════╗
+          ║ ADD YOUR PHOTOS:                          ║
+          ║ Replace placeholders with <img> tags      ║
+          ║ e.g. <img src="photos/memory1.jpg" alt=""> ║
+          ╚═══════════════════════════════════════════╝
+        -->
+        <div class="np-gallery-photo-frame">
+          <div class="np-tape np-tape-center"></div>
+          <div class="np-gallery-photo-placeholder">📷</div>
+        </div>
+        <div class="np-gallery-photo-frame">
+          <div class="np-tape np-tape-tl"></div>
+          <div class="np-tape np-tape-tr"></div>
+          <div class="np-gallery-photo-placeholder">📷</div>
+        </div>
+        <div class="np-gallery-photo-frame">
+          <div class="np-tape np-tape-center"></div>
+          <div class="np-gallery-photo-placeholder">📷</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NEW PAGE 5: MAKE A WISH ===== -->
+  <div id="np-wish" class="new-page">
+    <div class="np-wish-content">
+      <h2 class="np-wish-title">✨ Make a Wish ✨</h2>
+      <div class="np-cake-scene">
+        <!-- Sparkles -->
+        <span class="np-sparkle" style="top: 10px; left: 20px; animation-delay: 0s;">✦</span>
+        <span class="np-sparkle" style="top: 5px; right: 25px; animation-delay: 0.8s;">✦</span>
+        <span class="np-sparkle" style="top: 60px; left: 5px; animation-delay: 1.5s;">✧</span>
+        <span class="np-sparkle" style="top: 50px; right: 5px; animation-delay: 0.4s;">✧</span>
+        <!-- Candles -->
+        <div class="np-candles">
+          <div class="np-candle-unit">
+            <div class="np-candle-glow2"></div>
+            <div class="np-candle-flame2"></div>
+            <div class="np-candle-stick2"></div>
+          </div>
+          <div class="np-candle-unit">
+            <div class="np-candle-glow2"></div>
+            <div class="np-candle-flame2"></div>
+            <div class="np-candle-stick2"></div>
+          </div>
+          <div class="np-candle-unit">
+            <div class="np-candle-glow2"></div>
+            <div class="np-candle-flame2"></div>
+            <div class="np-candle-stick2"></div>
+          </div>
+        </div>
+        <!-- Cake -->
+        <div class="np-cake-top"></div>
+        <div class="np-cake-bottom">
+          <div class="np-cake-face">
+            <div class="np-cake-eye"></div>
+            <div class="np-cake-eye"></div>
+          </div>
+          <div class="np-cake-blush">
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="np-cake-plate"></div>
+      </div>
+      <button id="np-wish-blow-btn" class="np-wish-blow-btn">🌬️ BLOW CANDLES</button>
+    </div>
+  </div>
+
+  <!-- ============= END NEW PAGES ============= -->
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main id="main-content">
+
+    <!-- ===== 1. WELCOME SECTION ===== -->
+    <section id="welcome" class="section">
+      <div class="welcome-emoji reveal">🎂</div>
+      <h1 class="welcome-greeting reveal reveal-delay-1">Happy Birthday!</h1>
+      <p class="welcome-subtext reveal reveal-delay-2">
+        Hey <span class="highlight" id="welcome-name">My Love</span>, this little surprise
+        is made <span class="highlight">only for you</span>.
+      </p>
+      <div class="scroll-indicator reveal reveal-delay-3">
+        <span>Scroll Down</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <span class="divider-heart">♥</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- ===== 2. PHOTO REVEAL SECTION ===== -->
+    <section id="photos" class="section">
+      <h2 class="section-title reveal">Our Beautiful Moments</h2>
+      <p class="section-subtitle reveal reveal-delay-1">Every picture tells a story of us 💕</p>
+      <div class="photo-grid">
+        <!--
+          ╔══════════════════════════════════════════════════════╗
+          ║  HOW TO ADD YOUR PHOTOS:                            ║
+          ║  1. Place your photos in a "photos/" folder         ║
+          ║  2. Replace the src="" with your photo path         ║
+          ║     e.g. src="photos/photo1.jpg"                    ║
+          ║  3. Update the captions below each photo            ║
+          ╚══════════════════════════════════════════════════════╝
+        -->
+        <div class="polaroid reveal reveal-delay-1">
+          <div class="polaroid-img">
+            <!-- Replace src with your photo: src="photos/photo1.jpg" -->
+            <img src="" alt="Our memory" style="display:none;" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" />
+            <span class="polaroid-placeholder">📷</span>
+          </div>
+          <p class="polaroid-caption">Our first photo together 💖</p>
+        </div>
+        <div class="polaroid reveal reveal-delay-2">
+          <div class="polaroid-img">
+            <img src="" alt="Our memory" style="display:none;" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" />
+            <span class="polaroid-placeholder">📷</span>
+          </div>
+          <p class="polaroid-caption">That special day ✨</p>
+        </div>
+        <div class="polaroid reveal reveal-delay-3">
+          <div class="polaroid-img">
+            <img src="" alt="Our memory" style="display:none;" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" />
+            <span class="polaroid-placeholder">📷</span>
+          </div>
+          <p class="polaroid-caption">My favorite moment 💫</p>
+        </div>
+        <div class="polaroid reveal reveal-delay-4">
+          <div class="polaroid-img">
+            <img src="" alt="Our memory" style="display:none;" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" />
+            <span class="polaroid-placeholder">📷</span>
+          </div>
+          <p class="polaroid-caption">Forever in my heart 💝</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <span class="divider-heart">♥</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- ===== 3. LOVE MESSAGE SECTION ===== -->
+    <section id="love-message" class="section">
+      <h2 class="section-title reveal">A Message From My Heart</h2>
+      <div class="message-card reveal reveal-delay-1">
+        <p class="message-text" id="love-message-text">
+          Happy Birthday, <span class="pink">my love</span>. You are the most beautiful
+          part of my life. Your <span class="gold">smile</span>, your <span class="gold">care</span>,
+          and your <span class="gold">presence</span> make every moment special.
+          <br /><br />
+          I made this little surprise to remind you how much
+          <span class="pink">you mean to me</span>. 💕
+        </p>
+        <p class="message-signature reveal reveal-delay-2">— With all my love ❤️</p>
+      </div>
+    </section>
+
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <span class="divider-heart">♥</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- ===== 4. MEMORY TIMELINE ===== -->
+    <section id="timeline" class="section">
+      <h2 class="section-title reveal">Our Beautiful Journey</h2>
+      <p class="section-subtitle reveal reveal-delay-1">A timeline of memories that mean the world to me 🌟</p>
+      <div class="timeline-container">
+        <!--
+          ╔══════════════════════════════════════════════════════╗
+          ║  EDIT YOUR TIMELINE:                                ║
+          ║  Update the titles and descriptions below            ║
+          ║  to match your own memories and milestones          ║
+          ╚══════════════════════════════════════════════════════╝
+        -->
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon">💫</div>
+            <h3 class="timeline-title">The Day We First Met</h3>
+            <p class="timeline-desc">
+              That magical moment when our eyes met for the first time.
+              I knew something beautiful was about to begin...
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-1">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon">🌹</div>
+            <h3 class="timeline-title">Our Best Moment Together</h3>
+            <p class="timeline-desc">
+              A day filled with laughter, love, and unforgettable memories
+              that I will carry in my heart forever.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-2">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon">😊</div>
+            <h3 class="timeline-title">The Reason I Smile Because of You</h3>
+            <p class="timeline-desc">
+              Your kindness, your voice, and the way you make everything
+              better — you are my reason to smile every single day.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-3">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon">🤞</div>
+            <h3 class="timeline-title">A Promise for the Future</h3>
+            <p class="timeline-desc">
+              I promise to love you, support you, and stand by your side
+              through every adventure life brings us. Always and forever.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <span class="divider-heart">♥</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- ===== 5. BIRTHDAY CAKE SECTION ===== -->
+    <section id="cake" class="section">
+      <h2 class="section-title reveal">Make a Wish 🎂</h2>
+      <p class="section-subtitle reveal reveal-delay-1">Close your eyes, make a wish, and blow the candles!</p>
+      <div class="cake-container reveal reveal-delay-2">
+        <div class="candles-row">
+          <div class="candle" data-candle="1">
+            <div class="flame-container">
+              <div class="flame-glow"></div>
+              <div class="flame"></div>
+            </div>
+            <div class="candle-stick"><div class="candle-stripe"></div></div>
+          </div>
+          <div class="candle" data-candle="2">
+            <div class="flame-container">
+              <div class="flame-glow"></div>
+              <div class="flame"></div>
+            </div>
+            <div class="candle-stick"><div class="candle-stripe"></div></div>
+          </div>
+          <div class="candle" data-candle="3">
+            <div class="flame-container">
+              <div class="flame-glow"></div>
+              <div class="flame"></div>
+            </div>
+            <div class="candle-stick"><div class="candle-stripe"></div></div>
+          </div>
+        </div>
+        <div class="cake-base">
+          <div class="cake-layer cake-layer-3"></div>
+          <div class="cake-layer cake-layer-2"></div>
+          <div class="cake-layer cake-layer-1"></div>
+        </div>
+        <div class="cake-plate"></div>
+      </div>
+      <button id="blow-btn" class="blow-btn reveal reveal-delay-3">
+        🌬️ Blow the Candles
+      </button>
+    </section>
+
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <span class="divider-heart">♥</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- ===== 6. FINAL SURPRISE SECTION ===== -->
+    <section id="final" class="section">
+      <h2 class="section-title reveal">One Last Thing...</h2>
+      <p class="final-quote reveal reveal-delay-1">
+        "I may not be perfect, but <span class="pink">my love for you is true</span>.
+        Happy Birthday, my forever special person."
+      </p>
+      <button id="heart-btn" class="heart-btn reveal reveal-delay-2">
+        💖 Open My Heart
+      </button>
+      <div class="final-reveal" id="final-reveal">
+        <p class="final-love-text" id="final-love-name">I Love You, My Love ❤️</p>
+        <div class="final-hearts">💕💖💕</div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Made with <span>❤️</span> just for you</p>
+    </footer>
+
+  </main>
+
+  <!--
+    ╔══════════════════════════════════════════════════════════════╗
+    ║  BACKGROUND MUSIC (Optional)                                ║
+    ║  Add your own romantic music file:                          ║
+    ║  1. Place an mp3 file in this folder                        ║
+    ║  2. Update the src below, e.g. src="romantic-music.mp3"     ║
+    ║  Or use a free music URL from the web.                      ║
+    ╚══════════════════════════════════════════════════════════════╝
+  -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="rahulsapkal-hindi-love-rap-song-romantic-trap-hip-hop-duet-536831.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+  <script src="new-pages.js"></script>
+</body>
+</html>
